@@ -1,6 +1,6 @@
 # краткое описание проекта:
-2D, Unity, пошаговые бои
-rougue-like boss-rush, стиль- dark fantasy
+2D c пошаговыми боями, Unity,
+rougue-like boss-rush, dark fantasy
 
 # Members:
 - [I.Amelin](https://git.pmik.sibsutis.ru/I.Amelin) - Teamlead, Narrative Designer, Database Developer
