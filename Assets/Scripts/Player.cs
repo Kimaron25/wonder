@@ -4,6 +4,7 @@ public class Player : MonoBehaviour
 {
     private Rigidbody2D rb;
 
+
     [SerializeField]public float movingSpeed = 4f;
     private void Awake()
     {
