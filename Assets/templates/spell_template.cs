@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SpellTemplate : MonoBehaviour
@@ -6,8 +7,14 @@ public class SpellTemplate : MonoBehaviour
     //Поля
     [Header("Основная информация")]
     public string spellName;
-    public int id;
+    private int id;
     [TextArea] public string description;
+    
+
+    public int getId()
+    {
+        return id;
+    }
 
 
     [Header("Визуальные элементы")]
@@ -18,7 +25,7 @@ public class SpellTemplate : MonoBehaviour
     [Header("Боевые параметры")]
     public int baseDamage;
     public int cooldownInTurns;
-    private int currentCooldown;
+    public int currentCooldown;
     public int manaCost;
 
 

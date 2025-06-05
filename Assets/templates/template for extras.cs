@@ -7,9 +7,13 @@ public class ExtrasTemplates : MonoBehaviour
     //Поля
     [Header("Основная информация")]
     public string spellName;
-    public int id;
+    private int id;
     [TextArea] public string description;
 
+    public int getId()
+    {
+        return id;
+    }
 
     [Header("Визуальные элементы")]
     public Sprite buttonIcon;
@@ -18,7 +22,7 @@ public class ExtrasTemplates : MonoBehaviour
 
     [Header("Параметры кд")]
     public int cooldownInTurns;
-    private int currentCooldown;
+    public int currentCooldown;
     public int manaCost;
 
     //ссылка на скрипт
