@@ -1,6 +1,7 @@
 using UnityEngine;
+using UnityEngine.Timeline;
 
-public class SpellTemplate : MonoBehaviour
+public class ExtrasTemplates : MonoBehaviour
 {
    
     //Поля
@@ -15,35 +16,28 @@ public class SpellTemplate : MonoBehaviour
     public Texture2D attackTexture;
     public Texture2D inventoryTexture;
 
-    [Header("Боевые параметры")]
-    public int baseDamage;
+    [Header("Параметры кд")]
     public int cooldownInTurns;
     private int currentCooldown;
     public int manaCost;
 
-
-
-
-
-    //Скрипт модификатор 
-
-    public virtual void ModifyDamage(Boss boss)
+    //ссылка на скрипт
+    public virtual void ModifyDoItime(Boss boss)
     {
 
     }
-  
 
+    //метод «применить» (принимает имя босса)
 
-    //Метод атак
-    public void Attack(Boss boss, Player player)
+    public void Apply(Boss boss)
     {
-        if (currentCooldown == 0 && player.mana >= manaCost)
+        if (currentCooldown != 0)
         {
-            ModifyDamage(boss);
-            boss.TakeDamage(baseDamage);                  //Отнять HP у босса
-            player.UseMana(manaCost);                      //Отнять ману у игрока
-            currentCooldown = cooldownInTurns;             //Задать кулдаун
+
         }
+        ModifyDoItime(boss);
+  
+        currentCooldown = cooldownInTurns;
     }
 
 
