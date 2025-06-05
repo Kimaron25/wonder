@@ -2,6 +2,131 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    private int currentHp;
+    private int MaxHp;
+    private int regenHp;
+    private int mana;
+    private int worldTime;
+    private int countTime;
+    private int countKey;
+    private int money;
+
+
+    public int getCurrentHp()
+    {
+        return currentHp;
+    }
+
+    public void setCurrentHp(int a)
+    {
+        currentHp = a;
+    }
+
+
+
+    public int getMaxHp()
+    {
+        return MaxHp;
+    }
+
+    public void setMaxHp(int a)
+    {
+        MaxHp = a;
+    }
+
+
+
+   
+    public int getRegenHp()
+    {
+        return regenHp;
+    }
+
+    public void setRegenHp(int a)
+    {
+        currentHp = regenHp;
+    }
+
+
+
+
+    public int getMana()
+    {
+        return mana;
+    }
+
+    public void setMana(int a)
+    {
+        mana = a;
+    }
+
+
+    public int getWorldTime()
+    {
+        return worldTime;
+    }
+
+    public void setWorldTime(int a)
+    {
+        worldTime = a;
+    }
+
+
+    public int getcountTime()
+    {
+        return countTime;
+    }
+
+    public void setcountTime(int a)
+    {
+        countTime = a;
+    }
+
+
+
+    public int getcountKey()
+    {
+        return countKey;
+    }
+
+    public void setcountKey(int a)
+    {
+        countKey = a;
+    }
+
+
+
+
+    public int getMoney()
+    {
+        return money;
+    }
+
+    public void setMoney(int a)
+    {
+        money = a;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private Rigidbody2D rb;
 
 
