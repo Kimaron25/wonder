@@ -15,11 +15,17 @@ EditorBuildSettings:
     path: Assets/Scenes/BossesMenu.unity
     guid: 8b3cff04111228f42b3692d43a8f9f0d
   - enabled: 1
-    path: Assets/Scenes/EmptySceneForBoss.unity
+    path: Assets/Scenes/EmptySceneForBossesAndTraders.unity
     guid: a8d07470e345b2549822a9a3580e969f
   - enabled: 1
     path: Assets/Scenes/EmptySceneForBottomBar.unity
     guid: bfe580af62f4fa34dad64511161918d4
+  - enabled: 1
+    path: Assets/Scenes/TradersMenu.unity
+    guid: 4d768c4ad58c5c746a57220966137454
+  - enabled: 0
+    path: Assets/Scenes/EmrtySceneForTraders.unity
+    guid: 07986f3f867550e4481c713512eede2d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
