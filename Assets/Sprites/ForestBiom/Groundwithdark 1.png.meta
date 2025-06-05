@@ -397,7 +397,18 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Groundwithdark 1_0: 6166647119276891084
+      Groundwithdark 1_1: 5576165758028473302
+      Groundwithdark 1_10: -2235452618459792819
+      Groundwithdark 1_2: -5930828698355813568
+      Groundwithdark 1_3: 894375995240895965
+      Groundwithdark 1_4: -6145753533321042891
+      Groundwithdark 1_5: 2202301717347014364
+      Groundwithdark 1_6: 3589004393486279424
+      Groundwithdark 1_7: -7300213855246932167
+      Groundwithdark 1_8: 1869069982850003183
+      Groundwithdark 1_9: 5050752363050919797
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
