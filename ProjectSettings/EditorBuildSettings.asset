@@ -12,6 +12,12 @@ EditorBuildSettings:
     path: Assets/Scenes/map_scene.unity
     guid: c1a4436da86c09d4f86fc64edc3a6966
   - enabled: 1
+    path: Assets/Scenes/BossesMenu.unity
+    guid: 8b3cff04111228f42b3692d43a8f9f0d
+  - enabled: 1
+    path: Assets/Scenes/EmptySceneForBoss.unity
+    guid: a8d07470e345b2549822a9a3580e969f
+  - enabled: 1
     path: Assets/Scenes/EmptySceneForBottomBar.unity
     guid: bfe580af62f4fa34dad64511161918d4
   m_configObjects:
