@@ -29,7 +29,7 @@ public class PauseController : MonoBehaviour
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetButtonDown("PauseButton"))
         {
             if (SceneManager.GetActiveScene().buildIndex == 1)
             {
