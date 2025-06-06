@@ -1,7 +1,9 @@
 using UnityEngine;
-
 public class Player : MonoBehaviour
 {
+
+    static public Player instance;
+
     private int currentHp;
     private int MaxHp;
     private int regenHp;
@@ -23,7 +25,6 @@ public class Player : MonoBehaviour
     }
 
 
-
     public int getMaxHp()
     {
         return MaxHp;
@@ -33,10 +34,6 @@ public class Player : MonoBehaviour
     {
         MaxHp = a;
     }
-
-
-
-   
     public int getRegenHp()
     {
         return regenHp;
@@ -46,15 +43,10 @@ public class Player : MonoBehaviour
     {
         currentHp = regenHp;
     }
-
-
-
-
     public int getMana()
     {
         return mana;
     }
-
     public void setMana(int a)
     {
         mana = a;
@@ -109,28 +101,10 @@ public class Player : MonoBehaviour
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     private Rigidbody2D rb;
 
 
-    [SerializeField]public float movingSpeed = 4f;
+    [SerializeField] public float movingSpeed = 4f;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -156,13 +130,13 @@ public class Player : MonoBehaviour
             inputVector.x = 1f;
         }
         inputVector = inputVector.normalized;
-        rb.MovePosition(rb.position + inputVector*(movingSpeed*Time.fixedDeltaTime));
-        
+        rb.MovePosition(rb.position + inputVector * (movingSpeed * Time.fixedDeltaTime));
+
 
     }
 
 
-    public int mana = 100; // Example mana value, can be adjusted or set through the inspector
+
     public void UseMana(int amount)
     {
         if (mana >= amount)

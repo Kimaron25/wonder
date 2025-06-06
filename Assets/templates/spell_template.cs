@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class SpellTemplate : MonoBehaviour
 {
-   
+
     //Поля
     [Header("Основная информация")]
     public string spellName;
     private int id;
     [TextArea] public string description;
-    
+
 
     public int getId()
     {
@@ -28,32 +28,23 @@ public class SpellTemplate : MonoBehaviour
     public int currentCooldown;
     public int manaCost;
 
-
-
-
-
     //Скрипт модификатор 
-
     public virtual void ModifyDamage(Boss boss)
     {
 
     }
-  
-
 
     //Метод атак
-    public void Attack(Boss boss, Player player)
+    public void Attack(Boss boss)
     {
-        if (currentCooldown == 0 && player.mana >= manaCost)
+        if (currentCooldown == 0 && Player.instance.getMana() >= manaCost)
         {
             ModifyDamage(boss);
             boss.TakeDamage(baseDamage);                  //Отнять HP у босса
-            player.UseMana(manaCost);                      //Отнять ману у игрока
+            Player.instance.UseMana(manaCost);                      //Отнять ману у игрока
             currentCooldown = cooldownInTurns;             //Задать кулдаун
         }
     }
-
-
 
     //Метод «ход сделан»
     public void TurnPassed()
