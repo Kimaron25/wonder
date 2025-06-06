@@ -33,7 +33,7 @@ public class PauseController : MonoBehaviour
         {
             if (SceneManager.GetActiveScene().buildIndex == 1)
             {
-                pauseTextTMP.text = "Меню";
+                pauseTextTMP.text = "Пауза";
             }
             else
             {
