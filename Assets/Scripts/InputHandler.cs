@@ -1,19 +1,19 @@
 using UnityEngine;
-using TMPro; // Добавьте этот неймспейс!
+using TMPro; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!
 
 public class InputHandler : MonoBehaviour
 {
-    [SerializeField] private TMP_InputField tmpInputField; // Используем TMP-версию
+    [SerializeField] private TMP_InputField tmpInputField; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ TMP-пїЅпїЅпїЅпїЅпїЅпїЅ
 
     public void OnButtonClick()
     {
         if (int.TryParse(tmpInputField.text, out int result))
         {
-            Debug.Log($"Сохранено число: {result}");
+            Debug.Log($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ: {result}");
         }
         else
         {
-            Debug.LogError("Некорректный ввод! Введите целое число.");
+            Debug.LogError("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ! пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.");
         }
     }
 }
