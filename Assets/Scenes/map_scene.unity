@@ -86172,7 +86172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a3fe934365d5b94b9cc433b2ad4a042, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneNumber: 2
+  SceneNumber: 3
 --- !u!1 &949545694
 GameObject:
   m_ObjectHideFlags: 0
@@ -86618,8 +86618,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 501.76, y: -78.000015}
-  m_SizeDelta: {x: -1003.51, y: -364.61}
+  m_AnchoredPosition: {x: 393.5, y: -78}
+  m_SizeDelta: {x: -786.98, y: -364.61}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1175469217
 MonoBehaviour:

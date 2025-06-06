@@ -21,6 +21,9 @@ EditorBuildSettings:
     path: Assets/Scenes/EmptySceneForBottomBar.unity
     guid: bfe580af62f4fa34dad64511161918d4
   - enabled: 1
+    path: Assets/Scenes/inventory_scene.unity
+    guid: 1e8f45360bd22434885a45a866a731e9
+  - enabled: 1
     path: Assets/Scenes/TradersMenu.unity
     guid: 4d768c4ad58c5c746a57220966137454
   - enabled: 0
