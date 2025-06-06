@@ -86172,7 +86172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a3fe934365d5b94b9cc433b2ad4a042, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneNumber: 3
+  SceneNumber: 5
 --- !u!1 &949545694
 GameObject:
   m_ObjectHideFlags: 0
@@ -86941,7 +86941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a3fe934365d5b94b9cc433b2ad4a042, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneNumber: 5
+  SceneNumber: 6
 --- !u!1 &1412312725
 GameObject:
   m_ObjectHideFlags: 0
@@ -87235,7 +87235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a3fe934365d5b94b9cc433b2ad4a042, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneNumber: 6
+  SceneNumber: 7
 --- !u!1 &1674487427
 GameObject:
   m_ObjectHideFlags: 0
