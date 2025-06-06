@@ -35,4 +35,18 @@ public class Player : MonoBehaviour
         
 
     }
+
+
+    public int mana = 100; // Example mana value, can be adjusted or set through the inspector
+    public void UseMana(int amount)
+    {
+        if (mana >= amount)
+        {
+            mana -= amount;
+        }
+        else
+        {
+            Debug.Log("Not enough mana!");
+        }
+    }
 }
