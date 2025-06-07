@@ -10,7 +10,10 @@ public class SpellTemplate : MonoBehaviour
     private int id;
     [TextArea] public string description;
 
-
+    public bool DiscribeAvailable;
+    public bool Damage;
+    public bool ColDown;
+    public bool Mana;
     public int getId()
     {
         return id;
