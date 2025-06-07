@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 public class Player : MonoBehaviour
 {
 
@@ -14,6 +14,26 @@ public class Player : MonoBehaviour
     private int money = 100;
 
 
+    private void Start()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+    }
+    private void Awake()
+    {
+        // Если уже есть PauseController, уничтожаем новый
+        if (FindObjectsOfType<Player>().Length > 1)
+        {
+            Destroy(instance);
+        }
+        else
+        {
+            DontDestroyOnLoad(instance);
+        }
+    }
     public int getCurrentHp()
     {
         return currentHp;
@@ -105,10 +125,7 @@ public class Player : MonoBehaviour
 
 
     [SerializeField] public float movingSpeed = 4f;
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-    }
+
     private void FixedUpdate()
     {
         Vector2 inputVector = new Vector2(0, 0);

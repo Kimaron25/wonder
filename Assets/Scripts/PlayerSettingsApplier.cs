@@ -14,6 +14,7 @@ public class PlayerSettingsApplier : MonoBehaviour
     [Header("Apply Button")]
     public Button applyButton;
 
+
     private void Start()
     {
         // Подписываемся на нажатие кнопки
