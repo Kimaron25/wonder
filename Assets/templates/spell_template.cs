@@ -44,7 +44,7 @@ public class SpellTemplate : MonoBehaviour
     //Метод атак
     public void Attack(Boss boss, Player player)
     {
-        if (currentCooldown == 0 && player.mana >= manaCost)
+        if (currentCooldown == 0 && player.getMana() >= manaCost)
         {
             ModifyDamage(boss);
             boss.TakeDamage(baseDamage);                  //Отнять HP у босса
