@@ -15,79 +15,79 @@ public class CurrentSave : MonoBehaviour
     public int tempActiveSpell1;
     public int tempActiveSpell2;
     public int tempActiveSpell3;
-
     public int tempActiveExtra1;
     public int tempActiveExtra2;
-
-
 
     public List<int> tempPlayerSpells = new List<int> { 101, 102, 103 };
     public List<int> extras = new List<int> { 201, 202, 203 };
     public List<int> passives = new List<int> { 301, 302, 303 };
 
-
-    //Обворачивание int в объект
-    [System.Serializable]
-    public class IntWrapper
-    {
-        public int value;
-        public IntWrapper(int v) { value = v; }
-    }
-
     private string fileName = "current_save.json";
     private string savePath => Application.dataPath + "/Save/" + fileName;
+
+    [System.Serializable]
+    public class SaveData
+    {
+        public int field1;
+        public int field2;
+        public int field3;
+        public int field4;
+        public int field5;
+        public int mana;
+
+        public List<int> SPELLS;
+        public List<int> EXTRAS;
+        public List<int> PASSIVES;
+    }
+
     public void SaveGame()
     {
+        // Заполняем объект
+        SaveData data = new SaveData
+        {
+            field1 = tempActiveSpell1,
+            field2 = tempActiveSpell2,
+            field3 = tempActiveSpell3,
+            field4 = tempActiveExtra1,
+            field5 = tempActiveExtra2,
+            mana = 500,
+            //mana = Player.instance.getMana(), // получаем ману
+
+            SPELLS = new List<int>(tempPlayerSpells),
+            EXTRAS = new List<int>(extras),
+            PASSIVES = new List<int>(passives)
+        };
+
+        // Создаём папку если не существует
         string directory = Path.GetDirectoryName(savePath);
         if (!Directory.Exists(directory))
             Directory.CreateDirectory(directory);
 
-        using (StreamWriter sw = new StreamWriter(savePath, false))
-        {
-            // Сохраняем одиночные поля
-            sw.WriteLine(tempActiveSpell1);
-            sw.WriteLine(tempActiveSpell2);
-            sw.WriteLine(tempActiveSpell3);
-            sw.WriteLine(tempActiveExtra1);
-            sw.WriteLine(tempActiveExtra2);
+        // Сохраняем JSON
+        string json = JsonUtility.ToJson(data, true);
+        File.WriteAllText(savePath, json);
 
-            int something = Player.instance.getMana();
-            sw.WriteLine(something);
-
-
-
-
-
-            // Сохраняем списки (всё в том же потоке!)
-            foreach (int id in tempPlayerSpells)
-                sw.WriteLine(JsonUtility.ToJson(new IntWrapper(id)));
-
-            foreach (int id in extras)
-                sw.WriteLine(JsonUtility.ToJson(new IntWrapper(id)));
-
-            foreach (int id in passives)
-                sw.WriteLine(JsonUtility.ToJson(new IntWrapper(id)));
-        }
-
-        Debug.Log("Сохранение завершено: " + savePath);
+        Debug.Log("✅ Сохранение завершено: " + savePath);
     }
 
-
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Пример инициализации
         tempActiveSpell1 = 11;
         tempActiveSpell2 = 22;
         tempActiveSpell3 = 33;
         tempActiveExtra1 = 44;
         tempActiveExtra2 = 55;
 
-        SaveGame(); // теперь сохранит уже не 0
+
+        tempPlayerSpells = new List<int> { 101, 102, 103 };
+        extras = new List<int> { 201, 202, 203 };
+        passives = new List<int> { 301, 302, 303 };
+
+        SaveGame(); // тестовое сохранение
     }
 
-    // Update is called once per frame
+// Update is called once per frame
     void Update()
     {
         
