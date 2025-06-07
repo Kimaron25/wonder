@@ -19,5 +19,12 @@
         301,
         302,
         303
-    ]
+    ],
+    "currentHp": 50,
+    "maxHp": 100,
+    "regenHp": 5,
+    "worldTime": 100002020020,
+    "countTime": 500,
+    "countKey": 3,
+    "money": 100
 }

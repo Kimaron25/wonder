@@ -2,16 +2,16 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
 
-    static public Player instance;
+    static public Player instance=new Player();
 
-    private int currentHp;
-    private int MaxHp;
-    private int regenHp;
-    private int mana;
-    private int worldTime;
-    private int countTime;
-    private int countKey;
-    private int money;
+    private int currentHp = 50;
+    private int MaxHp = 100;
+    private int regenHp = 5;
+    private int mana = 100;
+    private int worldTime = 1000;
+    private int countTime = 500;
+    private int countKey = 3;
+    private int money = 100;
 
 
     public int getCurrentHp()

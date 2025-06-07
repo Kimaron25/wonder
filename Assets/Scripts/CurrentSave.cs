@@ -6,6 +6,7 @@ using UnityEngine;
 public class CurrentSave : MonoBehaviour
 {
     public static CurrentSave instance;
+    public Player player;
 
     private void Awake()
     {
@@ -38,12 +39,21 @@ public class CurrentSave : MonoBehaviour
         public List<int> SPELLS;
         public List<int> EXTRAS;
         public List<int> PASSIVES;
+
+        public int currentHp;
+        public int maxHp;
+        public int regenHp;
+        public int worldTime;
+        public int countTime;
+        public int countKey;
+        public int money;
     }
 
+    static SaveData data;
     public void SaveGame()
     {
         // Заполняем объект
-        SaveData data = new SaveData
+        data = new SaveData
         {
             field1 = tempActiveSpell1,
             field2 = tempActiveSpell2,
@@ -55,7 +65,16 @@ public class CurrentSave : MonoBehaviour
 
             SPELLS = new List<int>(tempPlayerSpells),
             EXTRAS = new List<int>(extras),
-            PASSIVES = new List<int>(passives)
+            PASSIVES = new List<int>(passives),
+
+
+            currentHp = Player.instance.getCurrentHp(),
+            maxHp = Player.instance.getMaxHp(),
+            regenHp = Player.instance.getRegenHp(),
+            worldTime = Player.instance.getWorldTime(),
+            countTime = Player.instance.getcountTime(),
+            countKey = Player.instance.getcountKey(),
+            money = Player.instance.getMoney()
         };
 
         // Создаём папку если не существует
@@ -69,6 +88,32 @@ public class CurrentSave : MonoBehaviour
 
         Debug.Log("✅ Сохранение завершено: " + savePath);
     }
+
+
+    public void LoadGame()
+    {
+        if (!File.Exists(savePath))
+        {
+            Debug.LogWarning("❌ Файл сохранения не найден: " + savePath);
+            return;
+        }
+
+        string json = File.ReadAllText(savePath);
+        data = JsonUtility.FromJson<SaveData>(json);
+
+        tempActiveSpell1 = data.field1;
+        tempActiveSpell2 = data.field2;
+        tempActiveSpell3 = data.field3;
+        tempActiveExtra1 = data.field4;
+        tempActiveExtra2 = data.field5;
+
+        tempPlayerSpells = new List<int>(data.SPELLS);
+        extras = new List<int>(data.EXTRAS);
+        passives = new List<int>(data.PASSIVES);
+
+        Debug.Log("✅ Загрузка завершена: " + savePath);
+    }
+
 
     void Start()
     {
@@ -84,10 +129,15 @@ public class CurrentSave : MonoBehaviour
         extras = new List<int> { 201, 202, 203 };
         passives = new List<int> { 301, 302, 303 };
 
+ 
+
+
+
         SaveGame(); // тестовое сохранение
+        LoadGame();   // Загружаем обратно
     }
 
-// Update is called once per frame
+    // Update is called once per frame
     void Update()
     {
         
