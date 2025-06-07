@@ -10,14 +10,43 @@ public class PauseController : MonoBehaviour
     public Button myButton;
     public bool isPaused;
 
+    private string[] forbiddenScenes = { "StartMenuScene"}; // Сцены, где пауза запрещена
+
     private void Start()
     {
         pauseMenu.SetActive(false);
+        SceneManager.sceneLoaded += OnSceneLoaded; // Подписываемся на событие загрузки сцены
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded; // Отписываемся при уничтожении
+    }
+
+    // Вызывается при загрузке новой сцены
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Если загрузилась запрещённая сцена — уничтожаем меню паузы
+        if (IsForbiddenScene(scene.name))
+        {
+            Resumegame(); // Сбрасываем паузу
+            Destroy(gameObject); // Уничтожаем объект
+        }
+    }
+
+    // Проверяем, запрещена ли пауза в текущей сцене
+    private bool IsForbiddenScene(string sceneName)
+    {
+        foreach (var forbiddenScene in forbiddenScenes)
+        {
+            if (sceneName == forbiddenScene) return true;
+        }
+        return false;
     }
 
     private void Awake()
     {
-        // Если уже есть PauseManager, уничтожаем новый
+        // Если уже есть PauseController, уничтожаем новый
         if (FindObjectsOfType<PauseController>().Length > 1)
         {
             Destroy(gameObject);
@@ -27,18 +56,17 @@ public class PauseController : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
     }
+
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetButtonDown("PauseButton"))
+        // Если текущая сцена запрещена — игнорируем паузу
+        if (IsForbiddenScene(SceneManager.GetActiveScene().name))
         {
-            if (SceneManager.GetActiveScene().buildIndex == 1)
-            {
-                pauseTextTMP.text = "Пауза";
-            }
-            else
-            {
-                pauseTextTMP.text = "Пауза";
-            }
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
             if (isPaused)
             {
                 Resumegame();
@@ -53,15 +81,12 @@ public class PauseController : MonoBehaviour
 
     private void BlockAllInputExceptPause()
     {
-        // Сбрасываем все введённые команды (кроме ESC, который уже обработан)
         Input.ResetInputAxes();
-
-        // ЛКМ всё ещё будет работать для UI кнопок
-        // (но не будет влиять на игровые объекты)
     }
+
     public void Pausegame()
     {
-        pauseMenu.SetActive(true); 
+        pauseMenu.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
     }
@@ -73,4 +98,11 @@ public class PauseController : MonoBehaviour
         isPaused = false;
     }
 
+    // Новый метод для кнопки "В главное меню"
+    public void ReturnToMainMenu()
+    {
+        Resumegame(); // Сбрасываем паузу
+        SceneManager.LoadScene("StartMenuScene"); // Загружаем главное меню
+        // Объект PauseController уничтожится автоматически в OnSceneLoaded
+    }
 }
