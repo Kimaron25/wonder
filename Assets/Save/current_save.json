@@ -1,0 +1,30 @@
+{
+    "field1": 11,
+    "field2": 22,
+    "field3": 33,
+    "field4": 44,
+    "field5": 55,
+    "mana": 500,
+    "SPELLS": [
+        101,
+        102,
+        103
+    ],
+    "EXTRAS": [
+        201,
+        202,
+        203
+    ],
+    "PASSIVES": [
+        301,
+        302,
+        303
+    ],
+    "currentHp": 50,
+    "maxHp": 100,
+    "regenHp": 5,
+    "worldTime": 1000,
+    "countTime": 500,
+    "countKey": 3,
+    "money": 100
+}
