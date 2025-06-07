@@ -48,7 +48,7 @@ public class NewGameMenuTMP : MonoBehaviour
         if (confirmationPanel != null)
             confirmationPanel.SetActive(false);
 
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(0);
     }
 
     private void OnNoClicked()
