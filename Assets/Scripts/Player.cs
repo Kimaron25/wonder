@@ -2,7 +2,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
 
-    static public Player instance=new Player();
+    static public Player instance;
 
     private int currentHp = 50;
     private int MaxHp = 100;
