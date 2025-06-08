@@ -51,3 +51,8 @@ crashlytics-build.properties
 
 
 UserSettings/
+
+
+# exclude save json files
+/Assets/Save/
+/Assets/Saves/
