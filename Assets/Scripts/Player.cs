@@ -1,35 +1,50 @@
-using UnityEngine;
+﻿using UnityEngine;
 public class Player : MonoBehaviour
 {
 
     static public Player instance;
 
-    private int currentHp;
-    private int MaxHp;
-    private int regenHp;
-    private int mana;
-    private int worldTime;
-    private int countTime;
-    private int countKey;
-    private int money;
+    private int currentHp = 50;
+    private int MaxHp = 100;
+    private int regenHp = 5;
+    private int mana = 100;
+    private int worldTime = 1000;
+    private int countTime = 500;
+    private int countKey = 3;
+    private int money = 100;
 
 
+    private void Start()
+    {
+        
+    }
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else if (instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        rb = GetComponent<Rigidbody2D>();
+    }
     public int getCurrentHp()
     {
         return currentHp;
     }
-
     public void setCurrentHp(int a)
     {
         currentHp = a;
     }
 
-
     public int getMaxHp()
     {
         return MaxHp;
     }
-
     public void setMaxHp(int a)
     {
         MaxHp = a;
@@ -105,10 +120,7 @@ public class Player : MonoBehaviour
 
 
     [SerializeField] public float movingSpeed = 4f;
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-    }
+
     private void FixedUpdate()
     {
         Vector2 inputVector = new Vector2(0, 0);
