@@ -31,7 +31,7 @@ public class QuitTMP : MonoBehaviour
 
         // Устанавливаем текст сообщения
         if (messageText != null)
-            messageText.text = "Вы точно хотите выйти?";
+            messageText.text = "Вы точно хотите выйти без сохранения?";
     }
 
     private void ShowConfirmationPanel()

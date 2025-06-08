@@ -31,7 +31,7 @@ public class SaveAndQuitTMP : MonoBehaviour
 
         // Устанавливаем текст сообщения
         if (messageText != null)
-            messageText.text = "Вы точно хотите выйти?";
+            messageText.text = "Вы хотите сохранить и выйти?";
     }
 
     private void ShowConfirmationPanel()
