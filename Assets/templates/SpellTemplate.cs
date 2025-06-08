@@ -20,6 +20,10 @@ public class SpellTemplate : MonoBehaviour
         id = a;
     }
 
+    public bool DiscribeAvailable;
+    public bool Damage;
+    public bool ColDown;
+    public bool Mana;
     public int getId()
     {
         return id;
