@@ -47,14 +47,29 @@ public class ButtonTogglePanels : MonoBehaviour
     {
         foreach (Object obj in objects)
         {
-            if (obj is GameObject go)
+            GameObject target = null;
+
+            if (obj is GameObject g)
             {
-                go.SetActive(isVisible);
+                target = g;
             }
             else if (obj is Component comp)
             {
-                comp.gameObject.SetActive(isVisible);
+                target = comp.gameObject;
+            }
+
+            if (target != null)
+            {
+                if (isVisible)
+                {
+                    BuyItemButton buyCheck = target.GetComponent<BuyItemButton>();
+                    if (buyCheck != null && buyCheck.IsBought())
+                        continue;
+                }
+
+                target.SetActive(isVisible);
             }
         }
     }
+
 }
