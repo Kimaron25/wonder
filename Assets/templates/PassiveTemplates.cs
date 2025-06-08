@@ -6,10 +6,14 @@ public class PassiveTemplates : MonoBehaviour
 
     //Поля
     [Header("Основная информация")]
-    public string spellName;
-    private int id;
+    public string passivName;
+    protected int id;
     [TextArea] public string description;
 
+    public void setId(int a)
+    {
+        id = a;
+    }
     public int getId()
     {
         return id;

@@ -7,13 +7,22 @@ public class SpellTemplate : MonoBehaviour
     //Поля
     [Header("Основная информация")]
     public string spellName;
-    private int id;
+    protected int id;
     [TextArea] public string description;
 
+<<<<<<< HEAD:Assets/templates/spell_template.cs
     public bool DiscribeAvailable;
     public bool Damage;
     public bool ColDown;
     public bool Mana;
+=======
+
+    public void setId(int a)
+    {
+        id = a;
+    }
+
+>>>>>>> f38bc1da26734243dc0aeb244fcdb6753c434cdb:Assets/templates/SpellTemplate.cs
     public int getId()
     {
         return id;
