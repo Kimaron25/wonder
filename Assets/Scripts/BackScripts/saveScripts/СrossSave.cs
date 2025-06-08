@@ -14,7 +14,7 @@ public class СrossSave : MonoBehaviour
 
 
     private string fileName = "cross_save.json";
-    private string savePath => Application.dataPath + "/Save/" + fileName;
+    private string savePath => Application.dataPath + "/Saves/" + fileName;
 
 
 

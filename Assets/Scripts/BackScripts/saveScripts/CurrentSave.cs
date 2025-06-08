@@ -24,7 +24,7 @@ public class CurrentSave : MonoBehaviour
     public List<int> passives = new List<int> { 301, 302, 303 };
 
     private string fileName = "current_save.json";
-    private string savePath => Application.dataPath + "/Save/" + fileName;
+    private string savePath => Application.dataPath + "/Saves/" + fileName;
 
     [System.Serializable]
     public class SaveData
