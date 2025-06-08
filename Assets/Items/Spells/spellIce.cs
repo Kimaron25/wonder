@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class ex2 : SpellTemplate
+public class spellIce : SpellTemplate
 
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public spellIce(int _id)
     {
         spellName = "Ice";
         description = "Поражает нежить ледяным потоком ";
@@ -12,12 +12,7 @@ public class ex2 : SpellTemplate
         cooldownInTurns = 3;         // Перезарядка: 3 хода
         currentCooldown = 0;         // Сброшено, готово к использованию
         manaCost = 30;               // Стоимость маны: сбалансированная для среднего уровня
-        setId(7);
+        id = _id;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

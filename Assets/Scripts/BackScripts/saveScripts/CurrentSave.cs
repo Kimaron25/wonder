@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-public class CurrentSave : MonoBehaviour
+public class CurrentSave : ScriptableObject
 {
-    public static CurrentSave instance;
-    public Player player;
+    static private string fileName = "current_save.json";
+    static private string savePath => Application.dataPath + "/Saves/" + fileName;
+    static string directory = Path.GetDirectoryName(savePath);
 
-    private void Awake()
+    public static string getDirectory()
     {
-        instance = this;
+        return directory;
     }
 
     public int tempActiveSpell1;
@@ -20,33 +21,40 @@ public class CurrentSave : MonoBehaviour
     public int tempActiveExtra2;
 
     public List<int> tempPlayerSpells = new List<int> { 101, 102, 103 };
-    public List<int> extras = new List<int> { 201, 202, 203 };
-    public List<int> passives = new List<int> { 301, 302, 303 };
+    public List<int> tempPlayerExtras = new List<int> { 201, 202, 203 };
+    public List<int> tempPlayerPassives = new List<int> { 301, 302, 303 };
 
-    private string fileName = "current_save.json";
-    private string savePath => Application.dataPath + "/Saves/" + fileName;
 
     [System.Serializable]
     public class SaveData
     {
-        public int field1;
-        public int field2;
-        public int field3;
-        public int field4;
-        public int field5;
-        public int mana;
+        public int activeSpell1;
+        public int activeSpell2;
+        public int activeSpell3;
+        public int activeExtra1;
+        public int activeExtra2;
 
-        public List<int> SPELLS;
-        public List<int> EXTRAS;
-        public List<int> PASSIVES;
+        public List<int> spells;
+        public List<int> extras;
+        public List<int> passives;
 
         public int currentHp;
         public int maxHp;
         public int regenHp;
+        public int mana;
         public int worldTime;
         public int countTime;
         public int countKey;
         public int money;
+
+        public int xCoords;
+        public int yCoords;
+
+    }
+    public class SpellData
+    {
+        public int id;
+
     }
 
     static SaveData data;
@@ -55,30 +63,30 @@ public class CurrentSave : MonoBehaviour
         // Заполняем объект
         data = new SaveData
         {
-            field1 = tempActiveSpell1,
-            field2 = tempActiveSpell2,
-            field3 = tempActiveSpell3,
-            field4 = tempActiveExtra1,
-            field5 = tempActiveExtra2,
-            mana = 500,
-            //mana = Player.instance.getMana(), // получаем ману
 
-            SPELLS = new List<int>(tempPlayerSpells),
-            EXTRAS = new List<int>(extras),
-            PASSIVES = new List<int>(passives),
+            activeSpell1 = tempActiveSpell1,
+            activeSpell2 = tempActiveSpell2,
+            activeSpell3 = tempActiveSpell3,
+            activeExtra1 = tempActiveExtra1,
+            activeExtra2 = tempActiveExtra2,
+
+            spells = new List<int>(tempPlayerSpells),
+            extras = new List<int>(tempPlayerExtras),
+            passives = new List<int>(tempPlayerPassives),
 
 
-            currentHp = Player.instance.getCurrentHp(),
-            maxHp = Player.instance.getMaxHp(),
-            regenHp = Player.instance.getRegenHp(),
-            worldTime = Player.instance.getWorldTime(),
-            countTime = Player.instance.getcountTime(),
-            countKey = Player.instance.getcountKey(),
-            money = Player.instance.getMoney()
+            currentHp = Player.getCurrentHp(),
+            maxHp = Player.getMaxHp(),
+            regenHp = Player.getRegenHp(),
+            mana = Player.getMana(),
+            worldTime = world.getWorldTime(),
+            countKey = Player.getCountKey(),
+            money = Player.getMoney(),
+            xCoords=Player.getXcoords(),
+            yCoords=Player.getYcoords()
         };
 
         // Создаём папку если не существует
-        string directory = Path.GetDirectoryName(savePath);
         if (!Directory.Exists(directory))
             Directory.CreateDirectory(directory);
 
@@ -90,7 +98,7 @@ public class CurrentSave : MonoBehaviour
     }
 
 
-    public void LoadGame()
+    static public void Load()
     {
         if (!File.Exists(savePath))
         {
@@ -101,60 +109,24 @@ public class CurrentSave : MonoBehaviour
         string json = File.ReadAllText(savePath);
         data = JsonUtility.FromJson<SaveData>(json);
 
-        tempActiveSpell1 = data.field1;
-        tempActiveSpell2 = data.field2;
-        tempActiveSpell3 = data.field3;
-        tempActiveExtra1 = data.field4;
-        tempActiveExtra2 = data.field5;
+        Player.setCurrentHp(data.currentHp);
+        Player.setMaxHp(data.maxHp);
+        Player.setRegenHp(data.regenHp);
+        Player.setMana(data.mana);
+        world.setWorldTime(data.worldTime);
+        Player.setCountKey(data.countKey);
+        Player.setMoney(data.money);
 
-        tempPlayerSpells = new List<int>(data.SPELLS);
-        extras = new List<int>(data.EXTRAS);
-        passives = new List<int>(data.PASSIVES);
+        Player.setXcoords(data.xCoords);
+        Player.setYcoords(data.yCoords);
 
-        Debug.Log("✅ Загрузка завершена: " + savePath);
+        foreach (var entry in data.spells)
+        {
+            Player.playerSpells.Add(entry, world.allSpells[entry]);
+        }
+
+
+            Debug.Log("✅ Загрузка завершена: " + savePath);
     }
-
-
-    void Start()
-    {
-        // Пример инициализации
-        tempActiveSpell1 = 11;
-        tempActiveSpell2 = 22;
-        tempActiveSpell3 = 33;
-        tempActiveExtra1 = 44;
-        tempActiveExtra2 = 55;
-
-
-        tempPlayerSpells = new List<int> { 101, 102, 103 };
-        extras = new List<int> { 201, 202, 203 };
-        passives = new List<int> { 301, 302, 303 };
-
- 
-
-
-
-        SaveGame(); // тестовое сохранение
-        LoadGame();   // Загружаем обратно
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-
-
-
-
-    //public void save()
-    //{
-
-    //    int temp = CurrentSave.instance.tempActiveSpell1;
-
-
-    //}
-
-
 
 }

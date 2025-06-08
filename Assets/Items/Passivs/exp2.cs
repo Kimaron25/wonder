@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class exp2 : PassiveTemplates
+public class exp2 : PassiveTemplate
 
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created

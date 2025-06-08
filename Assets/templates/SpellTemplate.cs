@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class SpellTemplate : MonoBehaviour
+public class SpellTemplate : ScriptableObject
 {
 
     //Поля
@@ -10,25 +11,9 @@ public class SpellTemplate : MonoBehaviour
     protected int id;
     [TextArea] public string description;
 
-    public bool DiscribeAvailable;
-    public bool Damage;
-    public bool ColDown;
-    public bool Mana;
-
-    public void setId(int a)
-    {
-        id = a;
-    }
-
-    public bool DiscribeAvailable;
-    public bool Damage;
-    public bool ColDown;
-    public bool Mana;
-    public int getId()
-    {
-        return id;
-    }
-
+    public bool DamageAvailable;
+    public bool ColDownAvailable;
+    public bool ManaAvailable;
 
     [Header("Визуальные элементы")]
     public Sprite buttonIcon;
@@ -40,21 +25,20 @@ public class SpellTemplate : MonoBehaviour
     public int cooldownInTurns;
     public int currentCooldown;
     public int manaCost;
-
-    //Скрипт модификатор 
-    public virtual void ModifyDamage(Boss boss)
+    public int getId()
     {
-
+        return id;
     }
+    public virtual void ModifyDamage(Boss boss) { }
 
     //Метод атак
     public void Attack(Boss boss)
     {
-        if (currentCooldown == 0 && Player.instance.getMana() >= manaCost)
+        if (currentCooldown == 0 && Player.getMana() >= manaCost)
         {
             ModifyDamage(boss);
             boss.TakeDamage(baseDamage);                  //Отнять HP у босса
-            Player.instance.UseMana(manaCost);                      //Отнять ману у игрока
+            Player.UseMana(manaCost);                      //Отнять ману у игрока
             currentCooldown = cooldownInTurns;             //Задать кулдаун
         }
     }
@@ -68,6 +52,7 @@ public class SpellTemplate : MonoBehaviour
         }
     }
 
+    
 
 }
 

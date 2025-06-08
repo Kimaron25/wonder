@@ -1,163 +1,137 @@
-﻿using UnityEngine;
-public class Player : MonoBehaviour
+using NUnit.Framework;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "Player", menuName = "Scriptable Objects/Player")]
+[System.Serializable]
+public class Player : ScriptableObject
 {
+    [SerializeField] private static int currentHp;
+    [SerializeField] private static int MaxHp;
+    [SerializeField] private static int regenHp;
+    [SerializeField] private static int mana;
 
-    static public Player instance;
+    [SerializeField] private static int countKey;
+    [SerializeField] private static int money;
 
-    private int currentHp = 50;
-    private int MaxHp = 100;
-    private int regenHp = 5;
-    private int mana = 100;
-    private int worldTime = 1000;
-    private int countTime = 500;
-    private int countKey = 3;
-    private int money = 100;
+    private static int xCoords;
+    private static int yCoords;
 
+    public static Dictionary<int, SpellTemplate> playerSpells;
+    public static Dictionary<int, ExtraTemplate> playerExtras;
+    public static List<PassiveTemplate> playerPassives;
 
-    private void Start()
+    public Player()
     {
-        
-    }
-    private void Awake()
-    {
-        if (instance == null)
+        if (File.Exists(CurrentSave.getDirectory()))
         {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
+
+            CurrentSave.Load();
         }
-        else if (instance != this)
+        else
         {
-            Destroy(gameObject);
-            return;
+            currentHp = 10;
+            MaxHp = 10;
+            regenHp = 1;
+            mana = 10;
+            countKey = 0;
+            money = 0;
+
+            playerSpells.Add(3, world. allSpells[3]);
+
         }
-        rb = GetComponent<Rigidbody2D>();
+
     }
-    public int getCurrentHp()
+
+    public static int getCurrentHp()
     {
         return currentHp;
     }
-    public void setCurrentHp(int a)
+    public static void setCurrentHp(int a)
     {
         currentHp = a;
     }
-
-    public int getMaxHp()
+    public static int getMaxHp()
     {
         return MaxHp;
     }
-    public void setMaxHp(int a)
+    public static void setMaxHp(int a)
     {
         MaxHp = a;
     }
-    public int getRegenHp()
+    public static int getRegenHp()
     {
         return regenHp;
     }
-
-    public void setRegenHp(int a)
+    public static void setRegenHp(int a)
     {
         currentHp = regenHp;
     }
-    public int getMana()
+
+    static public int getMana()
     {
         return mana;
     }
-    public void setMana(int a)
+    static public void setMana(int a)
     {
         mana = a;
     }
 
-
-    public int getWorldTime()
-    {
-        return worldTime;
-    }
-
-    public void setWorldTime(int a)
-    {
-        worldTime = a;
-    }
-
-
-    public int getcountTime()
-    {
-        return countTime;
-    }
-
-    public void setcountTime(int a)
-    {
-        countTime = a;
-    }
-
-
-
-    public int getcountKey()
+    static public int getCountKey()
     {
         return countKey;
     }
 
-    public void setcountKey(int a)
+    static public void setCountKey(int a)
     {
         countKey = a;
     }
 
-
-
-
-    public int getMoney()
+    static public int getMoney()
     {
         return money;
     }
 
-    public void setMoney(int a)
+    static public void setMoney(int a)
     {
         money = a;
     }
 
 
-
-    private Rigidbody2D rb;
-
-
-    [SerializeField] public float movingSpeed = 4f;
-
-    private void FixedUpdate()
-    {
-        Vector2 inputVector = new Vector2(0, 0);
-
-        if (Input.GetKey(KeyCode.W))
-        {
-            inputVector.y = 1f;
-        }
-        if (Input.GetKey(KeyCode.S))
-        {
-            inputVector.y = -1f;
-        }
-        if (Input.GetKey(KeyCode.A))
-        {
-            inputVector.x = -1f;
-        }
-        if (Input.GetKey(KeyCode.D))
-        {
-            inputVector.x = 1f;
-        }
-        inputVector = inputVector.normalized;
-        rb.MovePosition(rb.position + inputVector * (movingSpeed * Time.fixedDeltaTime));
-
-
-    }
-
-
-
-    public void UseMana(int amount)
+    public static bool UseMana(int amount)
     {
         if (mana >= amount)
         {
             mana -= amount;
+            return true;
         }
         else
         {
-            Debug.Log("Not enough mana!");
+            return false;
         }
     }
+
+
+    public static int getXcoords()
+    {
+        return xCoords;
+    }
+
+    public static int getYcoords()
+    {
+        return yCoords;
+    }
+
+    public static void setXcoords(int x) { xCoords = x; }
+    public static void setYcoords(int y) { yCoords = y; }
+
+    public bool isFactNeedKey;
+    public bool isCountKey;
+    public bool isRemainsMaxTime;
+
+
+
+
+
 }

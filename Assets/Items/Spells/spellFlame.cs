@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class ex3 : SpellTemplate
+public class spellFlame : SpellTemplate
 
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public spellFlame(int _id)
     {
         spellName = "Flame";
         description = "Поражает нежить невыносимым пламенем ";
@@ -12,12 +12,7 @@ public class ex3 : SpellTemplate
         cooldownInTurns = 2;         // Перезарядка: 3 хода
         currentCooldown = 0;         // Сброшено, готово к использованию
         manaCost = 15;               // Стоимость маны: сбалансированная для среднего уровня
-        setId(8);
+        id = _id;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

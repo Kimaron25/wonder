@@ -1,7 +1,8 @@
+using UnityEditor.AssetImporters;
 using UnityEngine;
 using UnityEngine.Timeline;
 
-public class ExtrasTemplates : MonoBehaviour
+public class ExtraTemplate : ScriptableObject
 {
    
     //Поля
@@ -10,10 +11,6 @@ public class ExtrasTemplates : MonoBehaviour
     protected int id;
     [TextArea] public string description;
 
-    public void setId(int a)
-    {
-        id = a;
-    }
     public int getId()
     {
         return id;

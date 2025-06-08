@@ -1,17 +1,17 @@
 using UnityEngine;
 
-public class ext1: ExtrasTemplates
+public class extraHPbottle: ExtraTemplate
 
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public extraHPbottle(int _id)
     {
         extraName = "Пузырек красный ";
         description = "Пополенение здоровья";
         cooldownInTurns=10;
         currentCooldown=0;
         manaCost=35;
-        setId(1);
+        id = _id;
 }
 
     // Update is called once per frame

@@ -1,22 +1,18 @@
 using UnityEngine;
 
-public class ext3: ExtrasTemplates
+public class extraTurn: ExtraTemplate
 
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public extraTurn(int _id)
     {
         extraName = "Нога ";
         description = "Доп ход";
         cooldownInTurns=5;
         currentCooldown=0;
         manaCost=75;
-        setId(3);
-}
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        id = _id;
     }
+
+   
 }

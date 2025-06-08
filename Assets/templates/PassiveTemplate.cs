@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Timeline;
 
-public class PassiveTemplates : MonoBehaviour
+public class PassiveTemplate : MonoBehaviour
 {
 
     //Поля

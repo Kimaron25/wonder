@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 
 public class NewGameMenuTMP : MonoBehaviour
 {
@@ -47,6 +48,9 @@ public class NewGameMenuTMP : MonoBehaviour
         Debug.Log("Новая игра начата!");
         if (confirmationPanel != null)
             confirmationPanel.SetActive(false);
+
+        CrossSave.Load();
+        CurrentSave.Load();
 
         SceneManager.LoadScene(0);
     }

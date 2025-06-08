@@ -26,32 +26,32 @@ public class PlayerSettingsApplier : MonoBehaviour
 
     private void LoadCurrentValues()
     {
-        hpInputField.text = Player.instance.getCurrentHp().ToString();
-        maxHpInputField.text = Player.instance.getMaxHp().ToString();
-        manaInputField.text = Player.instance.getMana().ToString();
-        moneyInputField.text = Player.instance.getMoney().ToString();
+        hpInputField.text = Player.getCurrentHp().ToString();
+        maxHpInputField.text = Player.getMaxHp().ToString();
+        manaInputField.text = Player.getMana().ToString();
+        moneyInputField.text = Player.getMoney().ToString();
     }
 
     public void ApplySettings()
     {
         // Применяем значения из InputField к Player
         if (int.TryParse(hpInputField.text, out int hp))
-            Player.instance.setCurrentHp(hp);
+            Player.setCurrentHp(hp);
 
         if (int.TryParse(maxHpInputField.text, out int maxHp))
-            Player.instance.setMaxHp(maxHp);
+            Player.setMaxHp(maxHp);
 
         if (int.TryParse(manaInputField.text, out int mana))
-            Player.instance.setMana(mana);
+            Player.setMana(mana);
 
         if (int.TryParse(moneyInputField.text, out int money))
-            Player.instance.setMoney(money);
+            Player.setMoney(money);
 
         Debug.Log("Player settings applied!");
 
         // Выводим обновленные значения для проверки
-        Debug.Log($"New values - HP: {Player.instance.getCurrentHp()}, " +
-                 $"Mana: {Player.instance.getMana()}, " +
-                 $"Money: {Player.instance.getMoney()}");
+        Debug.Log($"New values - HP: {Player.getCurrentHp()}, " +
+                 $"Mana: {Player.getMana()}, " +
+                 $"Money: {Player.getMoney()}");
     }
 }
