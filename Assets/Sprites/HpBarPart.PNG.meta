@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fbf11d19ae9f3484c848792cf4251608
+guid: f4285ef5c2b7c0d48a7abb77e318b376
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8427860237896154161
-    second: "\u0421\u043D\u0438\u043C\u043E\u043A_0"
+      213: 1824551084031892511
+    second: HpBarPart_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,11 +96,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\u0421\u043D\u0438\u043C\u043E\u043A_0"
+      name: HpBarPart_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fc38f8f24c93a0b80800000000000000
-      internalID: -8427860237896154161
+      spriteID: f1c56464b8b125910800000000000000
+      internalID: 1824551084031892511
       vertices: []
       indices: 
       edges: []
@@ -134,8 +147,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      "\u0421\u043D\u0438\u043C\u043E\u043A_0": -8427860237896154161
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
