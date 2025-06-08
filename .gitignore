@@ -55,4 +55,4 @@ UserSettings/
 
 # exclude save json files
 /Assets/Save/
-/Assets/Saves/
+/Saves/
