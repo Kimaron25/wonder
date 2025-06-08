@@ -12,54 +12,60 @@ public class SmoothImageMover : MonoBehaviour
     [SerializeField] private float moveDuration = 1f;
 
     [Header("Текстуры атаки")]
-    [SerializeField] private List<GameObject> attackEffects = new List<GameObject>(); // Список текстур
-    [SerializeField][Range(0, 6)] private int selectedEffectIndex = 0; // Выбор текстуры (0–6)
+    [SerializeField] private List<GameObject> attackEffects = new List<GameObject>();
+    [SerializeField][Range(0, 6)] private int selectedEffectIndex = 0;
 
     private Vector2 originalPosition;
     private bool isMoving = false;
-    private float moveProgress = 0f;
 
     private void Start()
     {
         originalPosition = imageToMove.rectTransform.anchoredPosition;
 
-        // Скрываем все эффекты при старте
         foreach (var effect in attackEffects)
         {
             if (effect != null)
                 effect.SetActive(false);
         }
 
-        moveButton.onClick.AddListener(StartMove);
+        moveButton.onClick.AddListener(() =>
+        {
+            if (!isMoving)
+                StartCoroutine(AttackSequence());
+        });
     }
 
-    private void Update()
+    private IEnumerator AttackSequence()
     {
-        if (isMoving)
-        {
-            moveProgress += Time.deltaTime / moveDuration;
+        isMoving = true;
 
-            if (moveProgress >= 1f)
-            {
-                moveProgress = 1f;
-                isMoving = false;
-                StartCoroutine(ShowSelectedAttackEffect());
-            }
+        // 1. Движение вперёд
+        yield return MoveImage(Vector2.left * moveDistance);
 
-            float newX = originalPosition.x - (moveDistance * moveProgress);
-            Vector2 newPosition = new Vector2(newX, originalPosition.y);
-            imageToMove.rectTransform.anchoredPosition = newPosition;
-        }
+        // 2. Атака
+        yield return ShowSelectedAttackEffect();
+
+        // 3. Движение назад
+        yield return MoveImage(Vector2.right * moveDistance);
+
+        isMoving = false;
     }
 
-    private void StartMove()
+    private IEnumerator MoveImage(Vector2 offset)
     {
-        if (!isMoving)
+        Vector2 startPos = imageToMove.rectTransform.anchoredPosition;
+        Vector2 targetPos = startPos + offset;
+
+        float elapsed = 0f;
+
+        while (elapsed < moveDuration)
         {
-            originalPosition = imageToMove.rectTransform.anchoredPosition;
-            isMoving = true;
-            moveProgress = 0f;
+            imageToMove.rectTransform.anchoredPosition = Vector2.Lerp(startPos, targetPos, elapsed / moveDuration);
+            elapsed += Time.deltaTime;
+            yield return null;
         }
+
+        imageToMove.rectTransform.anchoredPosition = targetPos;
     }
 
     private IEnumerator ShowSelectedAttackEffect()
