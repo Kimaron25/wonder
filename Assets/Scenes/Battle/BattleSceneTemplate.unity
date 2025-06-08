@@ -689,7 +689,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &220942905
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1156,7 +1156,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &607753670
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1248,8 +1248,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -345.66, y: -76.28}
-  m_SizeDelta: {x: 132.67, y: 152.56}
+  m_AnchoredPosition: {x: -329, y: -76.275}
+  m_SizeDelta: {x: 123.9, y: 152.56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &677405886
 MonoBehaviour:
@@ -1271,7 +1271,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1090446457616664313, guid: bef8cc170e7aa5349824188dcc458efb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1377,7 +1377,7 @@ GameObject:
   - component: {fileID: 726130148}
   - component: {fileID: 726130150}
   m_Layer: 5
-  m_Name: GoButton
+  m_Name: AttackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2209,8 +2209,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -42.879944, y: 13.489998}
-  m_SizeDelta: {x: 467.9, y: 247.73}
+  m_AnchoredPosition: {x: -241.1, y: 13.49}
+  m_SizeDelta: {x: 328.33, y: 88.14}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1276911712
 MonoBehaviour:
@@ -2232,7 +2232,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1958222099, guid: bbf333b45049ddb49b7903f7114c7ac1, type: 3}
+  m_Sprite: {fileID: -7274592921060796065, guid: 558a3465d4c12f04285d14a4ba4112b7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2281,9 +2281,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageToMove: {fileID: 81258576}
   moveButton: {fileID: 726130150}
-  moveDistance: 50
-  moveDuration: 0.5
-  attackEffects: []
+  moveDistance: 200
+  moveDuration: 1
+  attackEffects:
+  - {fileID: 1276911710}
+  - {fileID: 1980226648}
+  - {fileID: 1934928360}
+  - {fileID: 607753669}
+  - {fileID: 1887513726}
+  - {fileID: 1836914039}
+  - {fileID: 220942904}
   selectedEffectIndex: 0
 --- !u!4 &1326215918
 Transform:
@@ -2948,7 +2955,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1836914040
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3159,7 +3166,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1887513727
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3488,7 +3495,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1934928361
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3710,7 +3717,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1980226649
 RectTransform:
   m_ObjectHideFlags: 0
