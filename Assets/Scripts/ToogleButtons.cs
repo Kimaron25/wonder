@@ -4,54 +4,56 @@ using UnityEngine.UI;
 public class ButtonTogglePanels : MonoBehaviour
 {
     [Header("Кнопки для скрытия")]
-    public Button[] buttonsToHide; // Кнопки, которые нужно скрыть
+    public Button[] buttonsToHide;
 
     [Header("Панели для показа")]
-    public GameObject[] ButtonsToShow; // Кнопки, которые нужно показать
+    public GameObject[] panelsToShow;
+
+    [Header("Изображения для управления")]
+    public GameObject[] imagesToToggle;
 
     [Header("Настройки")]
-    public bool hideButtonsOnStart = false; // Скрыть ли кнопки сразу при старте?
-    public bool showPanelsOnStart = false; // Показать ли кнопки сразу при старте?
+    public bool hideButtonsOnStart = false;
+    public bool showPanelsOnStart = false;
+    public bool showImagesOnStart = false;
 
     private void Start()
     {
-        // Назначаем обработчик нажатия на кнопку
+        // Назначаем обработчик нажатия на эту кнопку
         GetComponent<Button>().onClick.AddListener(OnClick);
 
-        // Инициализация видимости
-        SetButtonsVisible(!hideButtonsOnStart);
-        SetPanelsVisible(showPanelsOnStart);
+        // Начальная инициализация
+        SetObjectsVisible(buttonsToHide, !hideButtonsOnStart);
+        SetObjectsVisible(panelsToShow, showPanelsOnStart);
+        SetObjectsVisible(imagesToToggle, showImagesOnStart);
     }
 
     private void OnClick()
     {
-        // Скрываем все указанные кнопки
-        SetButtonsVisible(false);
+        // Скрыть кнопки
+        SetObjectsVisible(buttonsToHide, false);
 
-        // Показываем все указанные панели
-        SetPanelsVisible(true);
+        // Показать панели
+        SetObjectsVisible(panelsToShow, true);
+
+        // Показать изображения
+        SetObjectsVisible(imagesToToggle, true);
+
+
     }
 
-    // Управление видимостью кнопок
-    private void SetButtonsVisible(bool isVisible)
+    // Универсальный метод управления видимостью
+    private void SetObjectsVisible(Object[] objects, bool isVisible)
     {
-        foreach (Button button in buttonsToHide)
+        foreach (Object obj in objects)
         {
-            if (button != null) // Не скрываем саму кнопку
+            if (obj is GameObject go)
             {
-                button.gameObject.SetActive(isVisible);
+                go.SetActive(isVisible);
             }
-        }
-    }
-
-    // Управление видимостью панелей
-    private void SetPanelsVisible(bool isVisible)
-    {
-        foreach (GameObject panel in ButtonsToShow)
-        {
-            if (panel != null)
+            else if (obj is Component comp)
             {
-                panel.SetActive(isVisible);
+                comp.gameObject.SetActive(isVisible);
             }
         }
     }
