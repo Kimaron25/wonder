@@ -1,0 +1,43 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using Unity.VisualScripting;
+
+public class Health : MonoBehaviour
+{
+    public Image FillImage;
+    public TextMeshProUGUI textMeshProUGUI;
+    public TMP_InputField inputField;
+    public Button applyButton;
+
+    public float hp;
+
+    private void Start()
+    {
+        if (applyButton != null)
+        {
+            applyButton.onClick.AddListener(OnApplyButtonClicked);
+        }
+
+        UpdateHp();
+    }
+
+    public void UpdateHp()
+    {
+        FillImage.fillAmount = hp / 100;
+
+        if (textMeshProUGUI != null)
+        {
+            textMeshProUGUI.text = $"{hp:0} / 100";
+        }
+    }
+
+    private void OnApplyButtonClicked()
+    {
+        if (inputField != null && float.TryParse(inputField.text, out float value))
+        {
+            hp = Mathf.Clamp(value, 0, 100);
+            UpdateHp();
+        }
+    }
+}
