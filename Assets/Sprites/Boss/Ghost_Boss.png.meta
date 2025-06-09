@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 640498c8351b6944db87fcc990c577cc
+guid: 79002038add73ab469059330f947fe4c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7274592921060796065
-    second: Attack_Ghost_0
+      213: -3752350387788202061
+    second: Ghost_Boss_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Attack_Ghost_0
+      name: Ghost_Boss_0
       rect:
         serializedVersion: 2
-        x: 17
-        y: 33
-        width: 39
-        height: 22
+        x: 10
+        y: 0
+        width: 47
+        height: 49
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f59999ed7447b0b90800000000000000
-      internalID: -7274592921060796065
+      spriteID: 3bfb51ff339fcebc0800000000000000
+      internalID: -3752350387788202061
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Attack_Ghost_0: -7274592921060796065
+      Ghost_Boss_0: -3752350387788202061
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
