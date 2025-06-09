@@ -35,6 +35,10 @@ public class Player : ScriptableObject
     [SerializeField] public bool isCountKey;
     [SerializeField] public bool isRemainsMaxTime;
 
+    public event System.Action<int> OnHpChanged;
+    public event System.Action<int> OnManaChanged;
+    public event System.Action<int> OnKeysChanged;
+    public event System.Action<int> OnMoneyChanged;
 
     [SerializeField] private static Player _instance;
     
@@ -68,12 +72,12 @@ public class Player : ScriptableObject
         }
         else
         {
-            _instance.currentHp = 10;
-            _instance.MaxHp = 10;
+            _instance.currentHp = 50;
+            _instance.MaxHp = 100;
             _instance.regenHp = 1;
-            _instance.mana = 10;
-            _instance.countKey = 0;
-            _instance.money = 0;
+            _instance.mana = 50;
+            _instance.countKey = 3;
+            _instance.money = 1000;
 
             _instance.playerSpells.Add(3, world.allSpells[3]);
 
@@ -213,6 +217,7 @@ public class Player : ScriptableObject
     public static void setCurrentHp(int a)
     {
         _instance.currentHp = a;
+        _instance.OnHpChanged?.Invoke(a);
     }
     public static int getMaxHp()
     {
@@ -235,9 +240,10 @@ public class Player : ScriptableObject
     {
         return _instance.mana;
     }
-    static public void setMana(int a)
+    public static void setMana(int a)
     {
         _instance.mana = a;
+        _instance.OnManaChanged?.Invoke(a);
     }
 
     static public int getCountKey()
@@ -245,9 +251,10 @@ public class Player : ScriptableObject
         return _instance.countKey;
     }
 
-    static public void setCountKey(int a)
+    public static void setCountKey(int a)
     {
         _instance.countKey = a;
+        _instance.OnKeysChanged?.Invoke(a);
     }
 
     static public int getMoney()
@@ -255,9 +262,10 @@ public class Player : ScriptableObject
         return _instance.money;
     }
 
-    static public void setMoney(int a)
+    public static void setMoney(int a)
     {
         _instance.money = a;
+        _instance.OnMoneyChanged?.Invoke(a);
     }
 
     public static int getXcoords()
