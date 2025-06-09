@@ -18,7 +18,7 @@ public class SafeCheckoutWindow : EditorWindow
     int          selIndex   = -1;        // выбранная ветка
     string       currBranch = "";
 
-    [MenuItem("Git/Safe Checkout… %#b")]
+    [MenuItem("OURS/Safe Checkout… %#b")]
     static void Open() => GetWindow<SafeCheckoutWindow>("Safe Checkout");
 
     /* ─────────── Загрузка списка веток ─────────── */
