@@ -14,18 +14,6 @@ public class CurrentSave
         return directory;
     }
 
-    public int tempActiveSpell1;
-    public int tempActiveSpell2;
-    public int tempActiveSpell3;
-    public int tempActiveExtra1;
-    public int tempActiveExtra2;
-
-    public List<int> tempPlayerSpells = new List<int> { 101, 102, 103 };
-    public List<int> tempPlayerExtras = new List<int> { 201, 202, 203 };
-    public List<int> tempPlayerPassives = new List<int> { 301, 302, 303 };
-
-
-    [System.Serializable]
     public class SaveData
     {
         public int activeSpell1;
@@ -64,11 +52,12 @@ public class CurrentSave
         data = new SaveData
         {
 
-            activeSpell1 = Player.Instance.activeSpell1.getId(),
-            activeSpell2 = Player.Instance.activeSpell2.getId(),
-            activeSpell3 = Player.Instance.activeSpell3.getId(),
-            activeExtra1 = Player.Instance.activeExtra1.getId(),
-            activeExtra2 = Player.Instance.activeExtra2.getId(),
+            activeSpell1 = Player.Instance.activeSpell1 != null ? Player.Instance.activeSpell1.getId() : -1,
+            activeSpell2 = Player.Instance.activeSpell2 != null ? Player.Instance.activeSpell2.getId() : -1,
+            activeSpell3 = Player.Instance.activeSpell3 != null ? Player.Instance.activeSpell3.getId() : -1,
+            activeExtra1 = Player.Instance.activeExtra1 != null ? Player.Instance.activeExtra1.getId() : -1,
+            activeExtra2 = Player.Instance.activeExtra2 != null ? Player.Instance.activeExtra2.getId() : -1,
+
 
             currentHp = Player.getCurrentHp(),
             maxHp = Player.getMaxHp(),
@@ -78,7 +67,12 @@ public class CurrentSave
             countKey = Player.getCountKey(),
             money = Player.getMoney(),
             xCoords=Player.getXcoords(),
-            yCoords=Player.getYcoords()
+            yCoords=Player.getYcoords(),
+
+            spells = new List<int>(),
+            extras = new List<int>(),
+            passives = new List<int>()
+
         };
 
         foreach (var spell in Player.Instance.playerSpells)
@@ -128,13 +122,25 @@ public class CurrentSave
         Player.setXcoords(data.xCoords);
         Player.setYcoords(data.yCoords);
 
+        Player.Instance.playerSpells.Clear();
+        Player.Instance.playerExtras.Clear();
+        Player.Instance.playerPassives.Clear();
+
         foreach (var entry in data.spells)
         {
-            Player.Instance.playerSpells.Add(entry, world.allSpells[entry]);
+            if(entry!=-1) Player.Instance.playerSpells[entry] = world.allSpells[entry];
+        }
+        foreach (var entry in data.extras)
+        {
+            if (entry != -1) Player.Instance.playerExtras[entry] = world.allExtras[entry];
+        }
+        foreach (var entry in data.passives)
+        {
+            if (entry != -1) Player.Instance.playerPassives.Add(world.allPassives[entry]);
         }
 
 
-            Debug.Log("✅ Загрузка завершена: " + savePath);
+        Debug.Log("✅ Загрузка завершена: " + savePath);
     }
 
 }

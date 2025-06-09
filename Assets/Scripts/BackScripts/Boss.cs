@@ -16,9 +16,6 @@ public abstract class Boss : MonoBehaviour
     public Texture2D textureBoss;
     public Texture2D textureBossMap;
 
-    [Header("Текстуры атаки")]
-    public List<Texture2D> attackTextures = new List<Texture2D>();
-
     public abstract void BehaviorScript();
 
     public abstract void OnPlayerVictory();
