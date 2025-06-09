@@ -4,14 +4,13 @@ using UnityEngine;
 using NUnit.Framework;
 using System.Text;
 
-public class CrossSave : ScriptableObject
+public class CrossSave 
 {
     
     static private string fileName = "cross_save.json";
     static private string savePath = Application.dataPath + "/Saves/" + fileName;
     static public string directory = Path.GetDirectoryName(savePath);
 
-    [System.Serializable]
     public class SpellTemplateFlagsEntry
     {
         public int id;
@@ -20,7 +19,6 @@ public class CrossSave : ScriptableObject
         public bool Mana;
     }
 
-    [System.Serializable]
     public class SaveData
     {
         public bool factNeedKey;

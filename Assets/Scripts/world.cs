@@ -35,4 +35,11 @@ public class world : ScriptableObject
 
     };
 
+    public static Dictionary<int, PassiveTemplate> allPassives = new Dictionary<int, PassiveTemplate>()
+    {
+        {1, new XPregenPlus(1) },
+        {2, new MPregenPlus(2) }
+
+    };
+
 }

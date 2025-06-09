@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SpellTemplate : ScriptableObject
+public class SpellTemplate
 {
 
     //Поля

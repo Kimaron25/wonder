@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-public class CurrentSave : ScriptableObject
+public class CurrentSave
 {
     static private string fileName = "current_save.json";
     static private string savePath => Application.dataPath + "/Saves/" + fileName;
@@ -58,22 +58,17 @@ public class CurrentSave : ScriptableObject
     }
 
     static SaveData data;
-    public void SaveGame()
+    static public void Save()
     {
         // Заполняем объект
         data = new SaveData
         {
 
-            activeSpell1 = tempActiveSpell1,
-            activeSpell2 = tempActiveSpell2,
-            activeSpell3 = tempActiveSpell3,
-            activeExtra1 = tempActiveExtra1,
-            activeExtra2 = tempActiveExtra2,
-
-            spells = new List<int>(tempPlayerSpells),
-            extras = new List<int>(tempPlayerExtras),
-            passives = new List<int>(tempPlayerPassives),
-
+            activeSpell1 = Player.Instance.activeSpell1.getId(),
+            activeSpell2 = Player.Instance.activeSpell2.getId(),
+            activeSpell3 = Player.Instance.activeSpell3.getId(),
+            activeExtra1 = Player.Instance.activeExtra1.getId(),
+            activeExtra2 = Player.Instance.activeExtra2.getId(),
 
             currentHp = Player.getCurrentHp(),
             maxHp = Player.getMaxHp(),
@@ -85,6 +80,19 @@ public class CurrentSave : ScriptableObject
             xCoords=Player.getXcoords(),
             yCoords=Player.getYcoords()
         };
+
+        foreach (var spell in Player.Instance.playerSpells)
+        {
+            data.spells.Add(spell.Key);
+        }
+        foreach (var extra in Player.Instance.playerExtras)
+        {
+            data.extras.Add(extra.Key);
+        }
+        foreach (var passive in Player.Instance.playerPassives)
+        {
+            data.passives.Add(passive.getId());
+        }
 
         // Создаём папку если не существует
         if (!Directory.Exists(directory))
@@ -122,7 +130,7 @@ public class CurrentSave : ScriptableObject
 
         foreach (var entry in data.spells)
         {
-            Player.playerSpells.Add(entry, world.allSpells[entry]);
+            Player.Instance.playerSpells.Add(entry, world.allSpells[entry]);
         }
 
 

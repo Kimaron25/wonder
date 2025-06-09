@@ -1,18 +1,18 @@
 using UnityEngine;
 
-public class exp2 : PassiveTemplate
+public class MPregenPlus : PassiveTemplate
 
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public MPregenPlus(int _id)
     {
-        passivName = "Реген Маны";
+        passiveName = "Реген Маны";
         description = "регенерация Маны WOW";
         regenHP = 0;
         mana = 0;
         regenMana = 5;
         speedMove = 4;
-        setId(5);
+        id = _id;
     }
 
     // Update is called once per frame

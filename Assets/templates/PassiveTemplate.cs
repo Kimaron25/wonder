@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.Timeline;
 
-public class PassiveTemplate : MonoBehaviour
+public class PassiveTemplate
 {
 
     //Поля
     [Header("Основная информация")]
-    public string passivName;
+    public string passiveName;
     protected int id;
     [TextArea] public string description;
 

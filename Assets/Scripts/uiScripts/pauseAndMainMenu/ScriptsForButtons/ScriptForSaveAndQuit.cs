@@ -46,8 +46,8 @@ public class SaveAndQuitTMP : MonoBehaviour
         if (confirmationPanel != null)
             confirmationPanel.SetActive(false);
 
-        // Здесь можно добавить загрузку сцены:
-        // SceneManager.LoadScene("GameScene");
+        CurrentSave.Save(); // Сохраняем кросс-сохранение
+        CrossSave.Save(); // Сохраняем кросс-сохранение
     }
 
     private void OnNoClicked()
