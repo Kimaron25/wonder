@@ -52,23 +52,23 @@ public class CrossSave
     }
     public static void Save()
     {
-        SaveData save = new SaveData();
+    //    SaveData save = new SaveData();
 
-        foreach (var spell in world.allSpells)
-        {
-            save.spells.Add({
-                spell.first,
+    //    foreach (var spell in world.allSpells)
+    //    {
+    //        save.spells.Add({
+    //            spell.first,
 
 
 
-            })
+    //        })
             
-            save.spells.Add(entry);
-        }
+    //        save.spells.Add(entry);
+    //    }
 
-        Directory.CreateDirectory();
-        File.WriteAllText(savePath, JsonUtility.ToJson(save, true));
-        Debug.Log("✅ Сохранили: " + savePath);
+    //    Directory.CreateDirectory();
+    //    File.WriteAllText(savePath, JsonUtility.ToJson(save, true));
+    //    Debug.Log("✅ Сохранили: " + savePath);
     }
 
 }
