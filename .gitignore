@@ -56,5 +56,9 @@ UserSettings/
 # exclude save json files
 /Assets/Save/
 /Saves/
+<<<<<<< HEAD
 /Assets/Saves/current_save.json
 /Assets/Saves/current_save.json.meta
+=======
+/Assets/Save.meta
+>>>>>>> 20-create-blank-for-universal-top-bar
