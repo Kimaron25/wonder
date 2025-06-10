@@ -225,7 +225,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   promptUI: {fileID: 2078059770}
-  sceneName: BossesMenu
+  sceneName: battleBoss2
+  playerTransform: {fileID: 228244870}
 --- !u!212 &119193103
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -90971,7 +90972,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 441.3
+  m_fontSize: 441.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -91212,6 +91213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   promptUI: {fileID: 2078059770}
   sceneName: BossesMenu
+  playerTransform: {fileID: 0}
 --- !u!61 &1770249520
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -91742,8 +91744,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 994420268}
   - {fileID: 987388854}
-  - {fileID: 228244870}
   - {fileID: 1770249518}
   - {fileID: 119193104}
   - {fileID: 417413245}
   - {fileID: 1783727427}
+  - {fileID: 228244870}
