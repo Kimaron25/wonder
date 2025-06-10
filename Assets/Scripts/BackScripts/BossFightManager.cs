@@ -26,6 +26,11 @@ public class BossFightManager : MonoBehaviour
     public GameObject confirmPanel;  // ваша панель с вопросом
     public Button yesButton;
 
+    [Header("End Fight Panels")]
+    public GameObject victoryPanel;    // Панель победы
+    public Button victoryButton;       // Кнопка продолжить
+    public GameObject defeatPanel;     // Панель поражения
+    public Button defeatButton;        // Кнопка выйти в меню
 
     private bool isPlayerTurn = false;
 
@@ -33,7 +38,7 @@ public class BossFightManager : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
+        Instance = this;    
     }
 
     private void Start()
@@ -49,6 +54,10 @@ public class BossFightManager : MonoBehaviour
             bossAttackEffect.transform.SetParent(null);
             bossAttackEffect.SetActive(false);
         }
+
+        // Выключаем End Fight панели
+        victoryPanel.SetActive(false);
+        defeatPanel.SetActive(false);
 
     }
 
@@ -185,15 +194,38 @@ public class BossFightManager : MonoBehaviour
 
     private void TriggerVictory()
     {
-        boss.OnPlayerVictory();
+        StopAllCoroutines();         // Останавливаем все корутины боя
+        DisableFightUI();
+        victoryPanel.SetActive(true);
+        victoryButton.onClick.RemoveAllListeners();
+        victoryButton.onClick.AddListener(() =>
+        {
+            // Вернуться на карту
+            SceneManager.LoadScene("map_scene");
+        });
         Debug.Log("Игрок победил босса!");
-        // Добавить скрипт выхода из боя, пассивки и т.д.
     }
 
     private void TriggerDefeat()
     {
+        StopAllCoroutines();
+        DisableFightUI();
+        defeatPanel.SetActive(true);
+        defeatButton.onClick.RemoveAllListeners();
+        defeatButton.onClick.AddListener(() =>
+        {
+            // Выйти в главное меню или карту
+            SceneManager.LoadScene("StartMenuScene");
+        });
         Debug.Log("Игрок проиграл.");
-        // Добавить скрипт проигрыша (например, экран поражения)
+    }
+    private void DisableFightUI()
+    {
+        // Отключаем все интерактивные элементы боя
+        extrasButton.interactable = false;
+        foreach (var btn in spellButtons)
+            btn.interactable = false;
+        // При необходимости — скрыть спрайты эффектов, босс-объект и т.п.
     }
 
     private IEnumerator MoveBoss(Vector3 from, Vector3 to, float duration)
