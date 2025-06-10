@@ -177,7 +177,7 @@ public class BossFightManager : MonoBehaviour
         // Наносим урон (в примере — 10)
         boss.TakeDamage(10);
 
-        if (!boss.isAlive)
+        if (!boss.isAlive || boss.countHp <= 0)
         {
             TriggerVictory();
             yield break;
@@ -219,7 +219,7 @@ public class BossFightManager : MonoBehaviour
         });
         Debug.Log("Игрок проиграл.");
     }
-    private void DisableFightUI()
+    public void DisableFightUI()
     {
         // Отключаем все интерактивные элементы боя
         extrasButton.interactable = false;

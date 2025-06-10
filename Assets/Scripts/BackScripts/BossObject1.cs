@@ -8,8 +8,8 @@ public class BossObject1 : BossTemplate
     {
         nameBoss = "Boss1";
         id = _id;
-        countHp = 80;
-        currentHp = 80;
+        countHp = 10;
+        currentHp = 20;
         isAlive = true;
         textureBoss = null;
         textureBossMap = null;

@@ -11,7 +11,7 @@ public abstract class BossTemplate
     public string nameBoss;
     protected int id;
     public int countHp;
-    public int currentHp;
+    protected int currentHp;
     public bool isAlive;
     public Texture2D textureBoss;
     public Texture2D textureBossMap;
@@ -33,7 +33,20 @@ public abstract class BossTemplate
             isAlive = false;
     }
 
+    public void setHp(int hp)
+    {
+        currentHp = hp;
+        if (currentHp < 0)
+            currentHp = 0;
 
+        if (currentHp == 0)
+            isAlive = false;
+    }
+
+    public int getHp()
+    {
+        return currentHp;
+    }
 
     public int getId()
     {
