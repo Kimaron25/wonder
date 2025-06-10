@@ -1,0 +1,218 @@
+fileFormatVersion: 2
+guid: fafea4e31c6fc224eb9d04befe9acb45
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3519404619596113593
+    second: background_for_buttons (4)_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: background_for_buttons (4)_61
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 140
+        height: 150
+      alignment: 9
+      pivot: {x: 0.5204844, y: 0.43086195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecfe234c19400014fb3d29224c5ba756
+      internalID: 1434767984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0024cb65a9a865746b5d0c286efac13b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      background_for_buttons (4)_0: -3519404619596113593
+      background_for_buttons (4)_1: -1725174045
+      background_for_buttons (4)_10: 43601070
+      background_for_buttons (4)_11: -63330012
+      background_for_buttons (4)_12: 808390695
+      background_for_buttons (4)_13: 1732929293
+      background_for_buttons (4)_14: -1658062790
+      background_for_buttons (4)_15: -396994944
+      background_for_buttons (4)_16: -738229221
+      background_for_buttons (4)_17: -932689721
+      background_for_buttons (4)_18: -667488248
+      background_for_buttons (4)_19: 640070131
+      background_for_buttons (4)_2: 36668350
+      background_for_buttons (4)_20: 786628753
+      background_for_buttons (4)_21: 1433928132
+      background_for_buttons (4)_22: -1040880197
+      background_for_buttons (4)_23: -1879813702
+      background_for_buttons (4)_24: -394835101
+      background_for_buttons (4)_25: 2071213890
+      background_for_buttons (4)_26: 140830516
+      background_for_buttons (4)_27: 1439556281
+      background_for_buttons (4)_28: 1480662122
+      background_for_buttons (4)_29: 189786781
+      background_for_buttons (4)_3: 1734554436
+      background_for_buttons (4)_30: 1826911111
+      background_for_buttons (4)_31: 1679512624
+      background_for_buttons (4)_32: 262854010
+      background_for_buttons (4)_33: -997787303
+      background_for_buttons (4)_34: -87964985
+      background_for_buttons (4)_35: -1388002921
+      background_for_buttons (4)_36: -657310825
+      background_for_buttons (4)_37: -725752395
+      background_for_buttons (4)_38: 89205506
+      background_for_buttons (4)_39: -142645583
+      background_for_buttons (4)_4: -27047216
+      background_for_buttons (4)_40: 526871874
+      background_for_buttons (4)_41: 179843000
+      background_for_buttons (4)_42: -194059852
+      background_for_buttons (4)_43: -2112537434
+      background_for_buttons (4)_44: -1312189123
+      background_for_buttons (4)_45: -1033198493
+      background_for_buttons (4)_46: 1704430499
+      background_for_buttons (4)_47: 1015869929
+      background_for_buttons (4)_48: -2080597663
+      background_for_buttons (4)_49: 627425076
+      background_for_buttons (4)_5: -1955321278
+      background_for_buttons (4)_50: 1872883992
+      background_for_buttons (4)_51: -518498974
+      background_for_buttons (4)_52: -1733972507
+      background_for_buttons (4)_53: 2027744904
+      background_for_buttons (4)_54: -1553238708
+      background_for_buttons (4)_55: -467418673
+      background_for_buttons (4)_56: -883023055
+      background_for_buttons (4)_57: 1793103694
+      background_for_buttons (4)_58: 1310551657
+      background_for_buttons (4)_59: -1951999267
+      background_for_buttons (4)_6: 216852939
+      background_for_buttons (4)_60: -1803757082
+      background_for_buttons (4)_61: 1434767984
+      background_for_buttons (4)_62: -1580998427
+      background_for_buttons (4)_7: -2115893868
+      background_for_buttons (4)_8: -1300055295
+      background_for_buttons (4)_9: 809411071
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
