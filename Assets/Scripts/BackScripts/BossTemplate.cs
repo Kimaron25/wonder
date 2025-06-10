@@ -3,24 +3,24 @@ using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public abstract class Boss : MonoBehaviour
+public abstract class BossTemplate
 {
 
     //Поля
     [Header("Основная информация")]
     public string nameBoss;
-    private int id;
+    protected int id;
     public int countHp;
-    public int currentHp;
+    protected int currentHp;
     public bool isAlive;
     public Texture2D textureBoss;
     public Texture2D textureBossMap;
 
-    public abstract void BehaviorScript();
+    public abstract void OnStartBossScript();
 
     public abstract void OnPlayerVictory();
 
-
+    public abstract void Attack();
 
     public void TakeDamage(int amount)
     {
@@ -33,28 +33,25 @@ public abstract class Boss : MonoBehaviour
             isAlive = false;
     }
 
+    public void setHp(int hp)
+    {
+        currentHp = hp;
+        if (currentHp < 0)
+            currentHp = 0;
 
+        if (currentHp == 0)
+            isAlive = false;
+    }
+
+    public int getHp()
+    {
+        return currentHp;
+    }
 
     public int getId()
     {
         return id;
     }
 
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    //public void TakeDamage(int damage) 
-    //{ }
 
 }

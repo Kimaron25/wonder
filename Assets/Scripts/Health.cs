@@ -28,8 +28,12 @@ public class Health : MonoBehaviour
 
         if (textMeshProUGUI != null)
         {
-            textMeshProUGUI.text = $"{hp:0} / 100";
+            int hepe = world.allBosses[1].getHp();
+
+            textMeshProUGUI.text = $"{hepe:0} / 100";
+
         }
+        
     }
 
     private void OnApplyButtonClicked()

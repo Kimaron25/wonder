@@ -27,14 +27,14 @@ public class ExtraTemplate : ScriptableObject
     public int manaCost;
 
     //ссылка на скрипт
-    public virtual void ModifyDoItime(Boss boss)
+    public virtual void ModifyDoItime(BossTemplate boss)
     {
 
     }
 
     //метод «применить» (принимает имя босса)
 
-    public void Apply(Boss boss)
+    public void Apply(BossTemplate boss)
     {
         if (currentCooldown != 0)
         {

@@ -29,10 +29,10 @@ public class SpellTemplate
     {
         return id;
     }
-    public virtual void ModifyDamage(Boss boss) { }
+    public virtual void ModifyDamage(BossTemplate boss) { }
 
     //Метод атак
-    public void Attack(Boss boss)
+    public void Attack(BossTemplate boss)
     {
         if (currentCooldown == 0 && Player.getMana() >= manaCost)
         {

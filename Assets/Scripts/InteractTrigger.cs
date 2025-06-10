@@ -11,6 +11,9 @@ public class InteractTrigger2D : MonoBehaviour
     [Tooltip("Имя сцены, которую нужно загрузить")]
     [SerializeField] private string sceneName;
 
+    [Tooltip("Трансформ вашего персонажа на карте")]
+    public Transform playerTransform;
+
     private bool playerInRange = false;
 
     void Awake()
@@ -27,7 +30,11 @@ public class InteractTrigger2D : MonoBehaviour
         if (playerInRange && Input.GetKeyDown(KeyCode.E))
         {
             if (!string.IsNullOrEmpty(sceneName))
+            {
+                Player.setXcoords(Mathf.RoundToInt(playerTransform.position.x));
+                Player.setYcoords(Mathf.RoundToInt(playerTransform.position.y));
                 SceneManager.LoadScene(sceneName);
+            }
             else
                 Debug.LogError("InteractTrigger2D: не задано имя сцены для загрузки!", this);
         }

@@ -42,4 +42,9 @@ public class world : ScriptableObject
 
     };
 
+    public static Dictionary<int, BossTemplate> allBosses = new Dictionary<int, BossTemplate>() 
+    { 
+        { 1, new BossObject1(1) }
+    };
+
 }
