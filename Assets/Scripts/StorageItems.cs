@@ -9,14 +9,14 @@ public class ItemManager_TMP : MonoBehaviour
     void Start()
     {
         // Создаем тестовые данные
-        Item[] items = new Item[]
+        ItemData[] items = new ItemData[]
         {
-            new Item(Resources.Load<Sprite>("Icons/Apple"), "Яблоко", 50),
-            new Item(Resources.Load<Sprite>("Icons/Sword"), "Стальной меч", 200)
+            new ItemData(Resources.Load<Sprite>("Icons/Apple"), "Яблоко", 50),
+            new ItemData(Resources.Load<Sprite>("Icons/Sword"), "Стальной меч", 200)
         };
 
         // Создаем UI элементы
-        foreach (Item item in items)
+        foreach (ItemData item in items)
         {
             ItemUI_TMP itemUI = Instantiate(itemUIPrefab, itemsParent);
             itemUI.Setup(item);

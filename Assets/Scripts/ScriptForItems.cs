@@ -9,7 +9,7 @@ public class ItemUI_TMP : MonoBehaviour
     [SerializeField] private TMP_Text nameText;  // Изменили на TMP_Text
     [SerializeField] private TMP_Text priceText; // Изменили на TMP_Text
 
-    public void Setup(Item item)
+    public void Setup(ItemData item)
     {
         if (iconImage != null) iconImage.sprite = item.Icon;
         if (nameText != null) nameText.text = item.Name;
