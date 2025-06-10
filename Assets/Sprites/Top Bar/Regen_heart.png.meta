@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Regen_heart_0: -1645872516131580200
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
