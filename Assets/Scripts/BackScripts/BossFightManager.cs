@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class BossFightManager : MonoBehaviour
 {
@@ -21,6 +22,11 @@ public class BossFightManager : MonoBehaviour
     [Header("Настройки")]
     public float bossMoveDuration = 1f;
 
+    [Header("Confirm Dialog")]
+    public GameObject confirmPanel;  // ваша панель с вопросом
+    public Button yesButton;
+
+
     private bool isPlayerTurn = false;
 
     public int bossId = 1;
@@ -34,6 +40,9 @@ public class BossFightManager : MonoBehaviour
     {
         bossOriginalPosition.position = bossObject.transform.position;
 
+        confirmPanel.SetActive(true);
+        yesButton.onClick.AddListener(OnConfirmYes);
+
         // Отцепляем эффект от босса, чтобы он не «прилипал»
         if (bossAttackEffect != null)
         {
@@ -41,6 +50,14 @@ public class BossFightManager : MonoBehaviour
             bossAttackEffect.SetActive(false);
         }
 
+    }
+
+    private void OnConfirmYes()
+    {
+        // Скрываем панель
+        confirmPanel.SetActive(false);
+
+        // Инициализируем босса и запускаем его ход
         if (world.allBosses.TryGetValue(bossId, out boss))
         {
             boss.OnStartBossScript();
@@ -48,10 +65,9 @@ public class BossFightManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError($"Босс с ID {bossId} не найден в allBosses!");
+            Debug.LogError($"Босс с ID {bossId} не найден!");
         }
     }
-
 
     public void StartFight()
     {
