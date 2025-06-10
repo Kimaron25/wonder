@@ -10,10 +10,6 @@ public class PassiveTemplate
     protected int id;
     [TextArea] public string description;
 
-    public void setId(int a)
-    {
-        id = a;
-    }
     public int getId()
     {
         return id;
@@ -30,13 +26,13 @@ public class PassiveTemplate
     public int speedMove;
 
     //метод «переход к боссу» 
-    public virtual void Transition_to_Boss(Boss boss)
+    public virtual void Transition_to_Boss(BossTemplate boss)
     {
 
     }
 
     //метод «победа над боссом»
-    public virtual void Win_of_boss(Boss boss)
+    public virtual void Win_of_boss(BossTemplate boss)
     {
 
     }

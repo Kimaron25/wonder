@@ -209,6 +209,12 @@ public class Player : ScriptableObject
         }
 
     }
+
+    public static void TakeDamage(int damage)
+    {
+        setCurrentHp(getCurrentHp() - damage);
+    }
+
     //сеттеры для полей
     public static int getCurrentHp()
     {
@@ -265,6 +271,12 @@ public class Player : ScriptableObject
     public static void setMoney(int a)
     {
         _instance.money = a;
+        _instance.OnMoneyChanged?.Invoke(a);
+    }
+
+    public static void addMoney(int a)
+    {
+        _instance.money += a;
         _instance.OnMoneyChanged?.Invoke(a);
     }
 

@@ -225,7 +225,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   promptUI: {fileID: 2078059770}
-  sceneName: BossesMenu
+  sceneName: battleBoss2
 --- !u!212 &119193103
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -87863,7 +87863,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 4195.2
+  m_fontSize: 4223.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -89540,7 +89540,7 @@ Transform:
   m_GameObject: {fileID: 1032593768}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.168204, y: 2.36792, z: -10.069838}
+  m_LocalPosition: {x: -4.13, y: 2.36792, z: -10.069838}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -90970,7 +90970,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 440.5
+  m_fontSize: 447.45
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -91547,7 +91547,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1070.35
+  m_fontSize: 1024.05
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
