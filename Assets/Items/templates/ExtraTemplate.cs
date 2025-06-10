@@ -2,7 +2,7 @@ using UnityEditor.AssetImporters;
 using UnityEngine;
 using UnityEngine.Timeline;
 
-public class ExtraTemplate : ScriptableObject
+public class ExtraTemplate
 {
    
     //Поля

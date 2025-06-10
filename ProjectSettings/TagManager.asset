@@ -11,7 +11,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - grid
   - 
   - 
   - 
@@ -38,7 +38,13 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: UI
+    uniqueID: 3414068875
+    locked: 0
   - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: grid
     uniqueID: 0
     locked: 0
   m_RenderingLayers:
