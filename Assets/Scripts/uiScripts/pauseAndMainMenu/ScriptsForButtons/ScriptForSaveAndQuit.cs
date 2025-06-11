@@ -48,6 +48,9 @@ public class SaveAndQuitTMP : MonoBehaviour
 
         CurrentSave.Save(); // Сохраняем кросс-сохранение
         CrossSave.Save(); // Сохраняем кросс-сохранение
+
+        Application.Quit();
+        Debug.Log("Exit");
     }
 
     private void OnNoClicked()

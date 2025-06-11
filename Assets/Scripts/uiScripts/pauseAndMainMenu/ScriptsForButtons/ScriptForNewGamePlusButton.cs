@@ -1,6 +1,7 @@
-using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class NewGameplusMenuTMP : MonoBehaviour
 {
@@ -47,8 +48,11 @@ public class NewGameplusMenuTMP : MonoBehaviour
         if (confirmationPanel != null)
             confirmationPanel.SetActive(false);
 
-        // Здесь можно добавить загрузку сцены:
-        // SceneManager.LoadScene("GameScene");
+        CrossSave.Load();
+        CurrentSave.Load();
+
+
+        SceneManager.LoadScene(0);
     }
 
     private void OnNoClicked()
