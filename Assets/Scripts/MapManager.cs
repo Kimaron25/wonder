@@ -8,6 +8,11 @@ public class MapManager : MonoBehaviour
 
     void Start()
     {
+        if (Player.Instance == null)
+        {
+            Debug.LogError("Player.instance ещё не проинициализирован!");
+            return;
+        }
         // 1) Получаем ранее сохранённые координаты
         int x = Player.getXcoords();
         int y = Player.getYcoords();
