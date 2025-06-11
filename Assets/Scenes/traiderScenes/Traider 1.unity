@@ -2667,7 +2667,7 @@ GameObject:
   - component: {fileID: 475491724}
   - component: {fileID: 475491723}
   - component: {fileID: 475491722}
-  - component: {fileID: 475491721}
+  - component: {fileID: 475491725}
   m_Layer: 5
   m_Name: BuyButton
   m_TagString: Untagged
@@ -2695,22 +2695,6 @@ RectTransform:
   m_AnchoredPosition: {x: -630.25024, y: -415}
   m_SizeDelta: {x: -1742, y: -1040}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &475491721
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 475491719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 526e6813a7e642a4289cd9a460705b82, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panel: {fileID: 1326282382}
-  nameText: {fileID: 0}
-  iconImage: {fileID: 0}
-  descriptionText: {fileID: 0}
 --- !u!114 &475491722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2793,6 +2777,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 475491719}
   m_CullTransparentMesh: 1
+--- !u!114 &475491725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475491719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20f51c8f37cfdc1458d43373520b5aea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonsToHide:
+  - {fileID: 475491722}
+  - {fileID: 1413212703}
+  - {fileID: 1511543629}
+  panelsToShow:
+  - {fileID: 2068192416}
+  - {fileID: 743743111}
+  - {fileID: 853959361}
+  - {fileID: 1334157281}
+  - {fileID: 428359728}
+  - {fileID: 57837915}
+  - {fileID: 2126567128}
+  - {fileID: 1090021800}
+  - {fileID: 629222858}
+  imagesToToggle: []
+  hideButtonsOnStart: 0
+  showPanelsOnStart: 0
+  showImagesOnStart: 1
 --- !u!1 &532355184
 GameObject:
   m_ObjectHideFlags: 0
@@ -3928,7 +3942,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0000076293945, y: -44.994984}
+  m_AnchoredPosition: {x: 0, y: -44.994984}
   m_SizeDelta: {x: 57, y: 46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &765788568
@@ -7229,6 +7243,7 @@ GameObject:
   - component: {fileID: 1511543631}
   - component: {fileID: 1511543630}
   - component: {fileID: 1511543629}
+  - component: {fileID: 1511543633}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -7279,7 +7294,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1511543630}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1511543633}
+        m_TargetAssemblyTypeName: SceneTr, Assembly-CSharp
+        m_MethodName: transition
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1511543630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7338,6 +7365,19 @@ RectTransform:
   m_AnchoredPosition: {x: 629.4503, y: -415}
   m_SizeDelta: {x: -1742, y: -1040}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1511543633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511543628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a3fe934365d5b94b9cc433b2ad4a042, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SceneNumber: 0
 --- !u!1 &1535181074
 GameObject:
   m_ObjectHideFlags: 0

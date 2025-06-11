@@ -24,12 +24,11 @@ public class Health : MonoBehaviour
 
     public void UpdateHp()
     {
-        FillImage.fillAmount = hp / 100;
+        FillImage.fillAmount = world.allBosses[1].getHp() / 100;
 
         if (textMeshProUGUI != null)
         {
             int hepe = world.allBosses[1].getHp();
-
             textMeshProUGUI.text = $"{hepe:0} / 100";
 
         }

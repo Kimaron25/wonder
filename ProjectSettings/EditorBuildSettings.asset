@@ -15,11 +15,11 @@ EditorBuildSettings:
     path: Assets/Scenes/BossesMenu.unity
     guid: 8b3cff04111228f42b3692d43a8f9f0d
   - enabled: 1
-    path: Assets/Scenes/emptyScenePlaceHolder.unity
-    guid: a8d07470e345b2549822a9a3580e969f
-  - enabled: 1
     path: Assets/Scenes/EmptySceneForBottomBar.unity
     guid: bfe580af62f4fa34dad64511161918d4
+  - enabled: 1
+    path: Assets/Scenes/emptyScenePlaceHolder.unity
+    guid: a8d07470e345b2549822a9a3580e969f
   - enabled: 1
     path: Assets/Scenes/inventory_scene.unity
     guid: 1e8f45360bd22434885a45a866a731e9
